@@ -35,15 +35,17 @@ export default function AppLayout({ pageTitle }) {
         />
       )}
       
+      {/* Fixed header - outside scroll container */}
+      <TopBar 
+        user={user} 
+        title={pageTitle} 
+        notifCount={3} 
+        onMobileMenuClick={() => setSidebarOpen(!sidebarOpen)}
+        isMobile={isMobile}
+      />
+      
       {/* Scrollable content area with top padding for fixed header */}
       <div className="flex flex-1 overflow-hidden pt-14 md:pt-16">
-        <TopBar 
-          user={user} 
-          title={pageTitle} 
-          notifCount={3} 
-          onMobileMenuClick={() => setSidebarOpen(!sidebarOpen)}
-          isMobile={isMobile}
-        />
         <div className={`${isMobile && !sidebarOpen ? "-translate-x-full" : "translate-x-0"} transition-transform duration-300 fixed md:static z-40 md:z-auto w-64 md:w-auto h-[calc(100vh-7rem)] md:h-auto md:overflow-auto`}>
           <Sidebar
             user={user}
