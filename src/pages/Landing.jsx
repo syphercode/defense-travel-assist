@@ -141,6 +141,71 @@ function PublicLanding() {
         </div>
       </div>
 
+      {/* Code of DTS2026 */}
+      <div className="max-w-7xl mx-auto px-6 py-20">
+        <div className="bg-gradient-to-br from-blue-50 to-background border border-blue-200/50 rounded-2xl overflow-hidden">
+          <div className="bg-gradient-to-r from-primary to-primary/70 px-6 py-6 text-primary-foreground">
+            <h2 className="text-2xl font-bold">Code of DTS2026</h2>
+            <p className="text-sm text-primary-foreground/80 mt-1">User Agreement & Conduct Standards</p>
+          </div>
+          <div className="px-6 py-8 space-y-6">
+            <p className="text-foreground leading-relaxed">
+              By accessing the Defense Travel System, you acknowledge this platform contains Controlled Unclassified Information (CUI) and you agree to adhere to the following conduct standards:
+            </p>
+            <div className="grid md:grid-cols-2 gap-6">
+              <div>
+                <h3 className="font-semibold text-foreground mb-3">Your Responsibilities</h3>
+                <ul className="space-y-2 text-sm text-foreground/80">
+                  <li className="flex gap-2">
+                    <span className="text-primary font-bold">•</span>
+                    <span>Provide accurate and complete travel information in all authorizations</span>
+                  </li>
+                  <li className="flex gap-2">
+                    <span className="text-primary font-bold">•</span>
+                    <span>Report all actual expenses truthfully with supporting receipts</span>
+                  </li>
+                  <li className="flex gap-2">
+                    <span className="text-primary font-bold">•</span>
+                    <span>Comply with JTR regulations and DoD travel policy at all times</span>
+                  </li>
+                  <li className="flex gap-2">
+                    <span className="text-primary font-bold">•</span>
+                    <span>Keep military and financial information confidential</span>
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <h3 className="font-semibold text-foreground mb-3">System Conduct Standards</h3>
+                <ul className="space-y-2 text-sm text-foreground/80">
+                  <li className="flex gap-2">
+                    <span className="text-primary font-bold">•</span>
+                    <span>Use this system only for authorized official military travel</span>
+                  </li>
+                  <li className="flex gap-2">
+                    <span className="text-primary font-bold">•</span>
+                    <span>Cooperate with travel audits and compliance reviews</span>
+                  </li>
+                  <li className="flex gap-2">
+                    <span className="text-primary font-bold">•</span>
+                    <span>Protect your DoD credentials and system access</span>
+                  </li>
+                  <li className="flex gap-2">
+                    <span className="text-primary font-bold">•</span>
+                    <span>Report unauthorized access or suspicious activity immediately</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div className="border-t border-blue-200 pt-6 bg-blue-50/50 rounded-lg p-4">
+              <p className="text-sm text-foreground/90 font-semibold mb-2">⚠️ Violation Consequences:</p>
+              <p className="text-sm text-foreground/80">
+                Non-compliance may result in travel privileges suspension, financial penalties, reimbursement denial, disciplinary action under the Uniform Code of Military Justice (UCMJ), and referral to appropriate authorities.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
       {/* Footer */}
       <footer className="border-t border-border bg-card mt-auto">
         <div className="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-4">

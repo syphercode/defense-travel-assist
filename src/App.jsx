@@ -10,6 +10,7 @@ import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import AppLayout from '@/components/layout/AppLayout';
 
 // Pages
+import Login from '@/pages/Login';
 import Landing from '@/pages/Landing';
 import Dashboard from '@/pages/Dashboard';
 import Authorizations from '@/pages/Authorizations';
@@ -53,7 +54,7 @@ const AuthenticatedApp = () => {
 
   return (
     <Routes>
-      {/* Public landing */}
+      {/* Public landing with login */}
       <Route path="/" element={<Landing />} />
 
       {/* Authenticated app with sidebar layout */}
