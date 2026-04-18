@@ -23,6 +23,7 @@ import Profile from '@/pages/Profile';
 import Reports from '@/pages/Reports';
 import Admin from '@/pages/Admin';
 import Notifications from '@/pages/Notifications';
+import MileageCalculator from '@/pages/MileageCalculator';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -62,6 +63,7 @@ const AuthenticatedApp = () => {
         <Route path="/approvals" element={<Approvals />} />
         <Route path="/ai-assistant" element={<AIAssistant />} />
         <Route path="/per-diem" element={<PerDiem />} />
+        <Route path="/mileage" element={<MileageCalculator />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/reports" element={<Reports />} />
         <Route path="/admin" element={<Admin />} />

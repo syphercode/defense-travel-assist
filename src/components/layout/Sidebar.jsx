@@ -2,8 +2,8 @@ import { Link, useLocation } from "react-router-dom";
 import { useState } from "react";
 import {
   LayoutDashboard, FileText, Receipt, UserCircle, CheckSquare,
-  Bell, Settings, ChevronLeft, ChevronRight, Shield,
-  Plane, BarChart3, Bot, Users, MessageSquare, LogOut
+  Bell, ChevronLeft, ChevronRight, Shield,
+  Plane, BarChart3, Bot, Users, LogOut, Car
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { base44 } from "@/api/base44Client";
@@ -22,6 +22,7 @@ const navItems = [
     { path: "/ai-assistant", icon: Bot, label: "AI Assistant" },
     { path: "/reports", icon: BarChart3, label: "Reports" },
     { path: "/per-diem", icon: Plane, label: "Per Diem Lookup" },
+    { path: "/mileage", icon: Car, label: "Mileage Calculator" },
   ]},
   { group: "ACCOUNT", items: [
     { path: "/profile", icon: UserCircle, label: "My Profile" },
