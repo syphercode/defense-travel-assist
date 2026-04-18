@@ -6,7 +6,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import { Separator } from "@/components/ui/separator";
 import StatusBadge from "@/components/shared/StatusBadge";
-import { ArrowLeft, FileText, Edit, CheckCircle, XCircle, Send, Loader2, Bot, MapPin, Calendar, DollarSign, AlertTriangle } from "lucide-react";
+import { ArrowLeft, FileText, Edit, CheckCircle, XCircle, Send, Loader2, Bot, MapPin, Calendar, DollarSign, AlertTriangle, RefreshCw } from "lucide-react";
+import JTRRulesPanel, { JTRTagBadge } from "@/components/shared/JTRRulesPanel";
 import { ExportAuthorizationButton } from "@/components/shared/PDFExport";
 import { format } from "date-fns";
 import { useToast } from "@/components/ui/use-toast";
@@ -20,6 +21,8 @@ export default function AuthorizationDetail() {
   const [loading, setLoading] = useState(true);
   const [actionComment, setActionComment] = useState("");
   const [actioning, setActioning] = useState(false);
+  const [jtrResult, setJtrResult] = useState(null);
+  const [jtrLoading, setJtrLoading] = useState(false);
 
   useEffect(() => {
     Promise.all([
@@ -72,6 +75,14 @@ export default function AuthorizationDetail() {
 
   const isAO = user?.role === "admin" || user?.role === "ao";
 
+  const rerunJTR = async () => {
+    setJtrLoading(true);
+    const res = await base44.functions.invoke("jtrRulesEngine", { authorization_id: id });
+    setJtrResult(res.data);
+    setAuth(a => ({ ...a, jtr_tag: res.data?.jtr_tag, jtr_flags: res.data ? [...(res.data.failures||[]), ...(res.data.warnings||[])].map(f=>f.flag) : a.jtr_flags }));
+    setJtrLoading(false);
+  };
+
   return (
     <div className="max-w-4xl space-y-5">
       <div className="flex items-center gap-3">
@@ -84,6 +95,7 @@ export default function AuthorizationDetail() {
               {auth.destination_city || "Travel Authorization"}
             </h2>
             <StatusBadge status={auth.status} size="md" />
+            {auth.jtr_tag && <JTRTagBadge tag={auth.jtr_tag} size="md" />}
           </div>
           <p className="text-xs text-muted-foreground font-mono">{auth.document_number || "Draft Document"}</p>
         </div>
@@ -189,6 +201,28 @@ export default function AuthorizationDetail() {
               ))}
             </CardContent>
           </Card>
+
+          {/* JTR Rules Panel */}
+          <div className="space-y-2">
+            <JTRRulesPanel
+              result={jtrResult || (auth.jtr_tag ? {
+                jtr_tag: auth.jtr_tag,
+                failures: [],
+                warnings: (auth.jtr_flags || []).map(f => ({ flag: f, detail: "", severity: "warn" })),
+                rules_checked: 11,
+                summary: auth.jtr_tag === "Green"
+                  ? "All JTR rules passed. This authorization meets auto-approval criteria."
+                  : `${(auth.jtr_flags || []).length} rule(s) flagged — manual AO review required.`,
+              } : null)}
+              loading={jtrLoading}
+              onRerun={rerunJTR}
+            />
+            {!auth.jtr_tag && !jtrResult && !jtrLoading && (
+              <button onClick={rerunJTR} className="text-xs text-primary hover:underline flex items-center gap-1">
+                <RefreshCw className="w-3 h-3" /> Run JTR compliance check
+              </button>
+            )}
+          </div>
 
           {/* AI Notes */}
           {auth.ai_notes && (

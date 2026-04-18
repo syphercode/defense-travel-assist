@@ -9,7 +9,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Switch } from "@/components/ui/switch";
-import { Bot, Loader2, Sparkles, CheckCircle, AlertTriangle, ArrowLeft, Save, Send } from "lucide-react";
+import { Bot, Loader2, Sparkles, CheckCircle, AlertTriangle, ArrowLeft, Save, Send, RefreshCw } from "lucide-react";
+import JTRRulesPanel from "@/components/shared/JTRRulesPanel";
 import { useToast } from "@/components/ui/use-toast";
 
 const TRIP_TYPES = ["TDY", "PCS", "Local", "Training", "Conference", "Medical"];
@@ -24,6 +25,8 @@ export default function AuthorizationNew() {
   const [aiResult, setAiResult] = useState(null);
   const [naturalInput, setNaturalInput] = useState("");
   const [aiParsing, setAiParsing] = useState(false);
+  const [jtrResult, setJtrResult] = useState(null);
+  const [jtrLoading, setJtrLoading] = useState(false);
 
   const [form, setForm] = useState({
     trip_type: "TDY",
@@ -132,10 +135,18 @@ export default function AuthorizationNew() {
     setAiAnalyzing(false);
   };
 
+  const runJTR = async (authData) => {
+    setJtrLoading(true);
+    const res = await base44.functions.invoke("jtrRulesEngine", { auth_data: authData });
+    setJtrResult(res.data);
+    setJtrLoading(false);
+    return res.data;
+  };
+
   const handleSave = async (submit = false) => {
     setSaving(true);
     const docNum = `TA-${new Date().getFullYear()}-${String(Math.floor(Math.random() * 999999)).padStart(6, "0")}`;
-    const data = {
+    const baseData = {
       ...form,
       document_number: docNum,
       traveler_name: user?.full_name || "",
@@ -145,6 +156,19 @@ export default function AuthorizationNew() {
       risk_score: aiResult?.risk_score,
       ai_notes: aiResult?.summary,
     };
+
+    // Run JTR rules before saving
+    let jtr = jtrResult;
+    if (!jtr) {
+      jtr = await runJTR(baseData);
+    }
+
+    const data = {
+      ...baseData,
+      jtr_tag: jtr?.jtr_tag,
+      jtr_flags: [...(jtr?.failures || []), ...(jtr?.warnings || [])].map(f => f.flag),
+    };
+
     const created = await base44.entities.TravelAuthorization.create(data);
     toast({
       title: submit ? "Authorization Submitted" : "Draft Saved",
@@ -364,6 +388,29 @@ export default function AuthorizationNew() {
           </CardContent>
         )}
       </Card>
+
+      {/* JTR Rules Engine */}
+      <div className="space-y-2">
+        <div className="flex items-center justify-between">
+          <p className="text-sm font-semibold text-foreground flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-primary inline-block" />
+            JTR Compliance Check
+          </p>
+          <button
+            type="button"
+            onClick={() => runJTR({ ...form, estimated_cost: parseFloat(form.estimated_cost) || 0 })}
+            disabled={jtrLoading}
+            className="text-xs text-primary hover:underline flex items-center gap-1 disabled:opacity-50"
+          >
+            {jtrLoading ? <Loader2 className="w-3 h-3 animate-spin" /> : <RefreshCw className="w-3 h-3" />}
+            Run Check
+          </button>
+        </div>
+        <JTRRulesPanel result={jtrResult} loading={jtrLoading} />
+        {!jtrResult && !jtrLoading && (
+          <p className="text-xs text-muted-foreground">Click "Run Check" or submit to auto-evaluate against JTR regulations.</p>
+        )}
+      </div>
 
       {/* Actions */}
       <div className="flex items-center justify-end gap-3 pb-8">

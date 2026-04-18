@@ -68,6 +68,21 @@
       ],
       "default": "Draft"
     },
+    "jtr_tag": {
+      "type": "string",
+      "enum": [
+        "Green",
+        "Flagged"
+      ],
+      "description": "JTR rules engine tag: Green = auto-approval eligible, Flagged = manual AO review required"
+    },
+    "jtr_flags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of JTR rule codes triggered"
+    },
     "estimated_cost": {
       "type": "number"
     },
