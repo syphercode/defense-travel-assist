@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Card, CardContent } from "@/components/ui/card";
 import StatusBadge from "@/components/shared/StatusBadge";
+import AuthorizationModal from "@/components/shared/AuthorizationModal";
 import { format } from "date-fns";
 
 const STATUSES = ["All", "Draft", "Submitted", "Pending AO", "Approved", "Rejected", "Completed"];
@@ -18,6 +19,7 @@ export default function Authorizations() {
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("All");
   const [typeFilter, setTypeFilter] = useState("All");
+  const [selectedAuth, setSelectedAuth] = useState(null);
 
   useEffect(() => {
     base44.entities.TravelAuthorization.list("-created_date", 50)
@@ -117,7 +119,7 @@ export default function Authorizations() {
                     </td>
                   </tr>
                 ) : filtered.map((auth) => (
-                  <tr key={auth.id} className="border-b border-border/50 hover:bg-muted/30 transition-colors">
+                  <tr key={auth.id} className="border-b border-border/50 hover:bg-muted/30 transition-colors cursor-pointer" onClick={() => setSelectedAuth(auth)}>
                     <td className="px-4 py-3">
                       <span className="font-mono text-xs text-primary font-medium">
                         {auth.document_number || `DRAFT-${auth.id?.slice(-6).toUpperCase()}`}
@@ -145,7 +147,7 @@ export default function Authorizations() {
                     <td className="px-4 py-3">
                       <StatusBadge status={auth.status} />
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-4 py-3" onClick={e => e.stopPropagation()}>
                       <Link to={`/authorizations/${auth.id}`}>
                         <Button variant="ghost" size="sm" className="text-xs h-7 text-primary">View</Button>
                       </Link>
@@ -157,6 +159,8 @@ export default function Authorizations() {
           </div>
         </CardContent>
       </Card>
+
+      {selectedAuth && <AuthorizationModal auth={selectedAuth} onClose={() => setSelectedAuth(null)} />}
     </div>
   );
 }

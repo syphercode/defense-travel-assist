@@ -5,6 +5,7 @@ import { Plus, Search, Receipt, Bot, Loader2, Sparkles, ArrowLeft, Save, Send, A
 import PerDiemLookup from "@/components/shared/PerDiemLookup";
 import { ExportVoucherButton } from "@/components/shared/PDFExport";
 import ReceiptScanner from "@/components/vouchers/ReceiptScanner";
+import VoucherModal from "@/components/shared/VoucherModal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -21,6 +22,7 @@ export default function Vouchers() {
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [creating, setCreating] = useState(false);
+  const [selectedVoucher, setSelectedVoucher] = useState(null);
   const navigate = useNavigate();
   const { toast } = useToast();
 
@@ -390,7 +392,7 @@ export default function Vouchers() {
                     </Button>
                   </td></tr>
                 ) : filtered.map((v) => (
-                  <tr key={v.id} className="border-b border-border/50 hover:bg-muted/30 transition-colors">
+                  <tr key={v.id} className="border-b border-border/50 hover:bg-muted/30 transition-colors cursor-pointer" onClick={() => setSelectedVoucher(v)}>
                     <td className="px-4 py-3 font-mono text-xs text-primary font-medium">{v.document_number || "DRAFT"}</td>
                     <td className="px-4 py-3 font-medium">{v.destination_city || "—"}</td>
                     <td className="px-4 py-3 text-xs text-muted-foreground">
@@ -403,7 +405,7 @@ export default function Vouchers() {
                       </span>
                     </td>
                     <td className="px-4 py-3"><StatusBadge status={v.status} /></td>
-                    <td className="px-4 py-3 flex items-center gap-2">
+                    <td className="px-4 py-3 flex items-center gap-2" onClick={e => e.stopPropagation()}>
                       <Button variant="ghost" size="sm" className="h-7 text-xs" onClick={() => navigate(`/vouchers/${v.id}`)}>View</Button>
                       <ExportVoucherButton voucher={v} size="sm" />
                     </td>
@@ -414,10 +416,22 @@ export default function Vouchers() {
           </div>
         </CardContent>
       </Card>
+
+      {selectedVoucher && <VoucherModal voucher={selectedVoucher} onClose={() => setSelectedVoucher(null)} />}
     </div>
   );
 }
 
 function Separator() {
   return <div className="border-t border-border my-1" />;
+}
+
+export function VouchersWithModal() {
+  const [selectedVoucher, setSelectedVoucher] = useState(null);
+  return (
+    <>
+      <Vouchers />
+      {selectedVoucher && <VoucherModal voucher={selectedVoucher} onClose={() => setSelectedVoucher(null)} />}
+    </>
+  );
 }

@@ -7,6 +7,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import StatusBadge from "@/components/shared/StatusBadge";
 import StatsCard from "@/components/shared/StatsCard";
 import ApprovalRulesConfig from "@/components/admin/ApprovalRulesConfig";
+import TravelerModal from "@/components/shared/TravelerModal";
+import AuthorizationModal from "@/components/shared/AuthorizationModal";
 import { useToast } from "@/components/ui/use-toast";
 
 export default function Admin() {
@@ -16,6 +18,8 @@ export default function Admin() {
   const [loading, setLoading] = useState(true);
   const [currentUser, setCurrentUser] = useState(null);
   const [activeTab, setActiveTab] = useState("overview");
+  const [selectedTraveler, setSelectedTraveler] = useState(null);
+  const [selectedAuth, setSelectedAuth] = useState(null);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -124,7 +128,7 @@ export default function Admin() {
               </thead>
               <tbody>
                 {users.map((u) => (
-                  <tr key={u.id} className="border-b border-border/50 hover:bg-muted/20 transition-colors">
+                  <tr key={u.id} className="border-b border-border/50 hover:bg-muted/20 transition-colors cursor-pointer" onClick={() => setSelectedTraveler(u)}>
                     <td className="px-4 py-3 font-medium">{u.full_name}</td>
                     <td className="px-4 py-3 text-muted-foreground text-xs">{u.email}</td>
                     <td className="px-4 py-3">
@@ -134,7 +138,7 @@ export default function Admin() {
                         "bg-secondary text-secondary-foreground"
                       }`}>{u.role || "user"}</span>
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-4 py-3" onClick={e => e.stopPropagation()}>
                       <Select
                         value={u.role || "user"}
                         onValueChange={v => handleRoleChange(u.id, v)}
@@ -207,28 +211,31 @@ export default function Admin() {
                 </tr>
               </thead>
               <tbody>
-                {auths.slice(0, 10).map(a => (
-                  <tr key={a.id} className="border-b border-border/50 hover:bg-muted/20 transition-colors">
-                    <td className="px-4 py-3 font-medium">{a.traveler_name || "—"}</td>
-                    <td className="px-4 py-3">{a.destination_city || "—"}</td>
-                    <td className="px-4 py-3 text-xs"><span className="bg-secondary px-1.5 py-0.5 rounded">{a.trip_type}</span></td>
-                    <td className="px-4 py-3">{a.estimated_cost ? `$${a.estimated_cost.toLocaleString()}` : "—"}</td>
-                    <td className="px-4 py-3">
-                      {a.risk_score !== undefined ? (
-                        <span className={`text-xs font-medium ${a.risk_score > 70 ? "text-destructive" : a.risk_score > 40 ? "text-yellow-700" : "text-green-700"}`}>
-                          {a.risk_score}
-                        </span>
-                      ) : "—"}
-                    </td>
-                    <td className="px-4 py-3"><StatusBadge status={a.status} /></td>
-                  </tr>
-                ))}
+               {auths.slice(0, 10).map(a => (
+                 <tr key={a.id} className="border-b border-border/50 hover:bg-muted/20 transition-colors cursor-pointer" onClick={() => setSelectedAuth(a)}>
+                   <td className="px-4 py-3 font-medium">{a.traveler_name || "—"}</td>
+                   <td className="px-4 py-3">{a.destination_city || "—"}</td>
+                   <td className="px-4 py-3 text-xs"><span className="bg-secondary px-1.5 py-0.5 rounded">{a.trip_type}</span></td>
+                   <td className="px-4 py-3">{a.estimated_cost ? `$${a.estimated_cost.toLocaleString()}` : "—"}</td>
+                   <td className="px-4 py-3">
+                     {a.risk_score !== undefined ? (
+                       <span className={`text-xs font-medium ${a.risk_score > 70 ? "text-destructive" : a.risk_score > 40 ? "text-yellow-700" : "text-green-700"}`}>
+                         {a.risk_score}
+                       </span>
+                     ) : "—"}
+                   </td>
+                   <td className="px-4 py-3"><StatusBadge status={a.status} /></td>
+                 </tr>
+               ))}
               </tbody>
             </table>
           </div>
         </CardContent>
       </Card>
       </>}
-    </div>
-  );
-}
+
+      {selectedTraveler && <TravelerModal traveler={selectedTraveler} onClose={() => setSelectedTraveler(null)} />}
+      {selectedAuth && <AuthorizationModal auth={selectedAuth} onClose={() => setSelectedAuth(null)} />}
+      </div>
+      );
+      }
