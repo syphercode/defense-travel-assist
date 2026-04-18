@@ -26,6 +26,7 @@ import Notifications from '@/pages/Notifications';
 import MileageCalculator from '@/pages/MileageCalculator';
 import TravelCalendar from '@/pages/TravelCalendar';
 import MissionProfiles from '@/pages/MissionProfiles';
+import VoucherDetail from '@/pages/VoucherDetail';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -62,6 +63,7 @@ const AuthenticatedApp = () => {
         <Route path="/authorizations/new" element={<AuthorizationNew />} />
         <Route path="/authorizations/:id" element={<AuthorizationDetail />} />
         <Route path="/vouchers" element={<Vouchers />} />
+        <Route path="/vouchers/:id" element={<VoucherDetail />} />
         <Route path="/approvals" element={<Approvals />} />
         <Route path="/ai-assistant" element={<AIAssistant />} />
         <Route path="/per-diem" element={<PerDiem />} />

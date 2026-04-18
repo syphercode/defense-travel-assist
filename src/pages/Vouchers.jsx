@@ -377,7 +377,8 @@ export default function Vouchers() {
                       </span>
                     </td>
                     <td className="px-4 py-3"><StatusBadge status={v.status} /></td>
-                    <td className="px-4 py-3">
+                    <td className="px-4 py-3 flex items-center gap-2">
+                      <Button variant="ghost" size="sm" className="h-7 text-xs" onClick={() => navigate(`/vouchers/${v.id}`)}>View</Button>
                       <ExportVoucherButton voucher={v} size="sm" />
                     </td>
                   </tr>
