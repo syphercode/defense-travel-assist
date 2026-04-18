@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 
 export default function TopBar({ user, title, notifCount = 0, onMobileMenuClick, isMobile }) {
   return (
-    <header className="h-14 md:h-16 flex items-center justify-between px-3 sm:px-6 border-b bg-card fixed top-14 md:top-7 left-0 right-0 z-20">
+    <header className="h-14 md:h-16 flex items-center justify-between px-3 sm:px-6 border-b bg-card z-20">
       <div className="flex items-center gap-2 min-w-0">
         {isMobile && (
           <Button
