@@ -4,6 +4,7 @@ import { base44 } from "@/api/base44Client";
 import Sidebar from "./Sidebar";
 import CUIBanner from "./CUIBanner";
 import TopBar from "./TopBar";
+import JTRChatPanel from "@/components/shared/JTRChatPanel";
 
 export default function AppLayout({ pageTitle }) {
   const [user, setUser] = useState(null);
@@ -31,6 +32,7 @@ export default function AppLayout({ pageTitle }) {
           </div>
         </main>
       </div>
+      <JTRChatPanel />
     </div>
   );
 }
