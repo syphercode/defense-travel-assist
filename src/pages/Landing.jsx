@@ -1,7 +1,11 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Shield, Plane, CheckSquare, Receipt, Bot, ArrowRight, Lock, Globe, Zap } from "lucide-react";
+import { Shield, Plane, CheckSquare, Receipt, Bot, ArrowRight, Lock, Zap, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { base44 } from "@/api/base44Client";
+import { useAuth } from "@/lib/AuthContext";
+import TravelerDashboard from "@/components/landing/TravelerDashboard";
+import AODashboard from "@/components/landing/AODashboard";
 
 const FEATURES = [
   { icon: Plane, title: "Book Your Travel", desc: "Create authorizations for TDY, PCS, conferences, and all official travel types with full itinerary management." },
@@ -17,7 +21,7 @@ const STATS = [
   { value: "DoD", label: "Approved Platform" },
 ];
 
-export default function Landing() {
+function PublicLanding() {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       {/* CUI Banner */}
@@ -154,4 +158,73 @@ export default function Landing() {
       </footer>
     </div>
   );
+}
+
+// Authenticated shell with shared nav + role-based body
+function AuthenticatedLanding({ user }) {
+  const isAO = user.role === "admin" || user.role === "ao";
+
+  return (
+    <div className="min-h-screen bg-background flex flex-col">
+      {/* CUI Banner */}
+      <div className="cui-banner">
+        ⚠ &nbsp; CONTROLLED UNCLASSIFIED INFORMATION (CUI) // PRIVACY &nbsp; ⚠
+      </div>
+
+      {/* Nav */}
+      <nav className="border-b border-border bg-card sticky top-0 z-30">
+        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center">
+              <Shield className="w-5 h-5 text-primary-foreground" />
+            </div>
+            <div>
+              <div className="text-sm font-bold tracking-widest text-primary uppercase">Defense Travel System</div>
+              <div className="text-[10px] text-muted-foreground">U.S. Department of Defense · DTS v3.0 AI</div>
+            </div>
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="text-xs text-muted-foreground hidden md:block">{user.email}</span>
+            <Button asChild size="sm" variant="outline" className="gap-1.5">
+              <Link to="/dashboard">Full Dashboard <ArrowRight className="w-3.5 h-3.5" /></Link>
+            </Button>
+            <Button size="sm" variant="ghost" onClick={() => base44.auth.logout("/")}>Log Out</Button>
+          </div>
+        </div>
+      </nav>
+
+      {/* Role-based body */}
+      <div className="flex-1 max-w-7xl mx-auto w-full px-6 py-8">
+        {isAO ? <AODashboard user={user} /> : <TravelerDashboard user={user} />}
+      </div>
+
+      <footer className="border-t border-border bg-card">
+        <div className="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+          <span className="text-xs text-muted-foreground">Defense Travel System · U.S. DoD</span>
+          <span className="text-xs text-muted-foreground">CUI // PRVCY</span>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default function Landing() {
+  const { user, isAuthenticated, isLoadingAuth, isLoadingPublicSettings } = useAuth();
+
+  if (isLoadingAuth || isLoadingPublicSettings) {
+    return (
+      <div className="fixed inset-0 flex items-center justify-center bg-background">
+        <div className="text-center">
+          <div className="w-10 h-10 border-4 border-primary/20 border-t-primary rounded-full animate-spin mx-auto" />
+          <p className="text-sm text-muted-foreground mt-4 font-medium">Loading Defense Travel System...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (isAuthenticated && user) {
+    return <AuthenticatedLanding user={user} />;
+  }
+
+  return <PublicLanding />;
 }
