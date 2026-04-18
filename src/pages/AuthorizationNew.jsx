@@ -10,7 +10,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Switch } from "@/components/ui/switch";
 import { Bot, Loader2, Sparkles, CheckCircle, AlertTriangle, ArrowLeft, Save, Send } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
+import { useToast } from "@/components/ui/use-toast";
 
 const TRIP_TYPES = ["TDY", "PCS", "Local", "Training", "Conference", "Medical"];
 const TRANSPORT_MODES = ["Commercial Air", "POV", "Rental Car", "Government Vehicle", "Rail", "Bus"];

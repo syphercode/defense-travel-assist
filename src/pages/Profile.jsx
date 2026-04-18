@@ -7,7 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
 import { UserCircle, CreditCard, Shield, Plane, Save, Loader2, CheckCircle } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
+import { useToast } from "@/components/ui/use-toast";
 
 const BRANCHES = ["Army","Navy","Air Force","Marine Corps","Coast Guard","Space Force","DoD Civilian","Contractor"];
 const RANKS_ENLISTED = ["E-1","E-2","E-3","E-4","E-5","E-6","E-7","E-8","E-9"];

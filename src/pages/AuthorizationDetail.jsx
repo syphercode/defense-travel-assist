@@ -8,7 +8,7 @@ import { Separator } from "@/components/ui/separator";
 import StatusBadge from "@/components/shared/StatusBadge";
 import { ArrowLeft, FileText, Edit, CheckCircle, XCircle, Send, Loader2, Bot, MapPin, Calendar, DollarSign, AlertTriangle } from "lucide-react";
 import { format } from "date-fns";
-import { useToast } from "@/hooks/use-toast";
+import { useToast } from "@/components/ui/use-toast";
 
 export default function AuthorizationDetail() {
   const { id } = useParams();
