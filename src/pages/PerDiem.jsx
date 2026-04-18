@@ -1,7 +1,8 @@
-import { MapPin, Bot, Calculator } from "lucide-react";
+import { MapPin, Bot, Calculator, Shield } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import PerDiemLookup from "@/components/shared/PerDiemLookup";
 import PerDiemCalculator from "@/components/shared/PerDiemCalculator";
+import PolicyValidator from "@/components/shared/PolicyValidator";
 import { useState } from "react";
 
 export default function PerDiem() {
@@ -28,6 +29,28 @@ export default function PerDiem() {
           />
         </CardContent>
       </Card>
+
+      {/* Policy Validator */}
+      {calculatorResult && (
+        <Card>
+          <CardHeader className="pb-3">
+            <CardTitle className="text-sm font-semibold flex items-center gap-2">
+              <Shield className="w-4 h-4 text-primary" /> Policy Compliance Check
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <PolicyValidator
+              rateData={calculatorResult.rates}
+              calculationData={{
+                nights: calculatorResult.nights,
+                total_lodging: calculatorResult.total_lodging,
+                total_mie: calculatorResult.total_mie,
+                estimated_total: calculatorResult.estimated_total,
+              }}
+            />
+          </CardContent>
+        </Card>
+      )}
 
       {/* Manual Lookup */}
       <Card>
