@@ -7,6 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Separator } from "@/components/ui/separator";
 import StatusBadge from "@/components/shared/StatusBadge";
 import { ArrowLeft, FileText, Edit, CheckCircle, XCircle, Send, Loader2, Bot, MapPin, Calendar, DollarSign, AlertTriangle } from "lucide-react";
+import { ExportAuthorizationButton } from "@/components/shared/PDFExport";
 import { format } from "date-fns";
 import { useToast } from "@/components/ui/use-toast";
 
@@ -86,6 +87,7 @@ export default function AuthorizationDetail() {
           </div>
           <p className="text-xs text-muted-foreground font-mono">{auth.document_number || "Draft Document"}</p>
         </div>
+        <ExportAuthorizationButton auth={auth} />
         {auth.status === "Draft" && (
           <Link to={`/authorizations/${id}/edit`}>
             <Button variant="outline" size="sm" className="gap-2">

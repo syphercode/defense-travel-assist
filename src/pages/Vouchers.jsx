@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { Link, useNavigate } from "react-router-dom";
 import { Plus, Search, Receipt, Bot, Loader2, Sparkles, ArrowLeft, Save, Send, AlertTriangle, Trash2 } from "lucide-react";
+import { ExportVoucherButton } from "@/components/shared/PDFExport";
 import ReceiptScanner from "@/components/vouchers/ReceiptScanner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -346,6 +347,7 @@ export default function Vouchers() {
                   <th className="text-left px-4 py-3 text-xs font-semibold text-muted-foreground uppercase tracking-wide">Claimed</th>
                   <th className="text-left px-4 py-3 text-xs font-semibold text-muted-foreground uppercase tracking-wide">Due Traveler</th>
                   <th className="text-left px-4 py-3 text-xs font-semibold text-muted-foreground uppercase tracking-wide">Status</th>
+                  <th className="px-4 py-3"></th>
                 </tr>
               </thead>
               <tbody>
@@ -375,6 +377,9 @@ export default function Vouchers() {
                       </span>
                     </td>
                     <td className="px-4 py-3"><StatusBadge status={v.status} /></td>
+                    <td className="px-4 py-3">
+                      <ExportVoucherButton voucher={v} size="sm" />
+                    </td>
                   </tr>
                 ))}
               </tbody>
