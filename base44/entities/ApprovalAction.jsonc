@@ -1,0 +1,65 @@
+{
+  "name": "ApprovalAction",
+  "type": "object",
+  "properties": {
+    "document_id": {
+      "type": "string"
+    },
+    "document_type": {
+      "type": "string",
+      "enum": [
+        "Authorization",
+        "Voucher"
+      ]
+    },
+    "document_number": {
+      "type": "string"
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "Submitted",
+        "Approved",
+        "Rejected",
+        "Returned",
+        "Recalled",
+        "Forwarded"
+      ]
+    },
+    "actor_name": {
+      "type": "string"
+    },
+    "actor_email": {
+      "type": "string"
+    },
+    "actor_role": {
+      "type": "string",
+      "enum": [
+        "Traveler",
+        "AO",
+        "Finance",
+        "DTA",
+        "Commander"
+      ]
+    },
+    "comments": {
+      "type": "string"
+    },
+    "action_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "previous_status": {
+      "type": "string"
+    },
+    "new_status": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "document_id",
+    "document_type",
+    "action",
+    "actor_name"
+  ]
+}

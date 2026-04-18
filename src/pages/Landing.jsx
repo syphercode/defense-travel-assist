@@ -1,0 +1,157 @@
+import { Link } from "react-router-dom";
+import { Shield, Plane, CheckSquare, Receipt, Bot, ArrowRight, Lock, Globe, Zap } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { base44 } from "@/api/base44Client";
+
+const FEATURES = [
+  { icon: Plane, title: "Book Your Travel", desc: "Create authorizations for TDY, PCS, conferences, and all official travel types with full itinerary management." },
+  { icon: CheckSquare, title: "Receive Approvals", desc: "Multi-level approval workflow for your Approving Official (AO) with real-time status tracking and notifications." },
+  { icon: Receipt, title: "Submit Vouchers", desc: "Post-travel expense claims with receipt attachment, per diem calculations, and automated reimbursement processing." },
+  { icon: Bot, title: "AI-Powered Assistance", desc: "ARIA, your AI travel assistant, helps with JTR policy questions, per diem lookups, form completion, and compliance review." },
+];
+
+const STATS = [
+  { value: "100%", label: "JTR Compliant" },
+  { value: "AI", label: "Powered Analysis" },
+  { value: "24/7", label: "System Availability" },
+  { value: "DoD", label: "Approved Platform" },
+];
+
+export default function Landing() {
+  return (
+    <div className="min-h-screen bg-background flex flex-col">
+      {/* CUI Banner */}
+      <div className="cui-banner">
+        ⚠ &nbsp; CONTROLLED UNCLASSIFIED INFORMATION (CUI) // PRIVACY &nbsp; ⚠ &nbsp; This system contains U.S. Government information — Unauthorized use is prohibited
+      </div>
+
+      {/* Nav */}
+      <nav className="border-b border-border bg-card sticky top-6 z-30">
+        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center">
+              <Shield className="w-5 h-5 text-primary-foreground" />
+            </div>
+            <div>
+              <div className="text-sm font-bold tracking-widest text-primary uppercase">Defense Travel System</div>
+              <div className="text-[10px] text-muted-foreground">U.S. Department of Defense · DTS v3.0 AI</div>
+            </div>
+          </div>
+          <div className="flex items-center gap-3">
+            <div className="flex items-center gap-1.5 bg-green-50 border border-green-200 rounded-full px-3 py-1 mr-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
+              <span className="text-[11px] font-medium text-green-700">System Status: Operational</span>
+            </div>
+            <Button onClick={() => base44.auth.redirectToLogin("/dashboard")} className="gap-2">
+              Log In <ArrowRight className="w-4 h-4" />
+            </Button>
+          </div>
+        </div>
+      </nav>
+
+      {/* Hero */}
+      <div className="relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-accent/5" />
+        <div className="absolute inset-0" style={{ backgroundImage: "radial-gradient(circle at 20% 50%, hsl(215 65% 23% / 0.05) 0%, transparent 50%), radial-gradient(circle at 80% 20%, hsl(42 87% 52% / 0.05) 0%, transparent 50%)" }} />
+        <div className="relative max-w-7xl mx-auto px-6 py-24 md:py-36">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 bg-accent/10 border border-accent/20 rounded-full px-4 py-1.5 mb-6">
+              <Bot className="w-3.5 h-3.5 text-accent" />
+              <span className="text-xs font-semibold text-accent">AI-Powered DTS Platform</span>
+            </div>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-foreground leading-tight tracking-tight">
+              Defense Travel System
+            </h1>
+            <p className="text-lg md:text-xl text-muted-foreground mt-4 leading-relaxed max-w-xl">
+              Your all-in-one travel management hub for DoD official travel. Book, approve, voucher, and get reimbursed — faster and smarter with AI.
+            </p>
+            <div className="flex items-center gap-3 mt-8">
+              <Button size="lg" onClick={() => base44.auth.redirectToLogin("/dashboard")} className="gap-2 h-12 px-8 text-base">
+                <Lock className="w-4 h-4" /> Secure Log In
+              </Button>
+              <Button size="lg" variant="outline" asChild className="h-12 px-6">
+                <a href="https://travel.dod.mil" target="_blank" rel="noopener noreferrer">DoD Travel Policy</a>
+              </Button>
+            </div>
+            <p className="text-[11px] text-muted-foreground mt-4">
+              Access requires DoD credentials. By logging in, you agree to the DTS Terms of Use and acknowledge this system contains CUI.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Stats */}
+      <div className="bg-primary text-primary-foreground">
+        <div className="max-w-7xl mx-auto px-6 py-10">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+            {STATS.map((s, i) => (
+              <div key={i}>
+                <div className="text-3xl font-extrabold">{s.value}</div>
+                <div className="text-sm text-primary-foreground/70 mt-1">{s.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* How It Works */}
+      <div className="max-w-7xl mx-auto px-6 py-20">
+        <div className="text-center mb-14">
+          <h2 className="text-3xl font-bold text-foreground">How DTS Works</h2>
+          <p className="text-muted-foreground mt-3 text-base max-w-xl mx-auto">
+            From authorization to reimbursement — a fully digital, AI-assisted travel workflow for DoD personnel.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {FEATURES.map((f, i) => {
+            const Icon = f.icon;
+            return (
+              <div key={i} className="bg-card border border-border rounded-2xl p-6 hover:shadow-lg hover:border-primary/20 transition-all group">
+                <div className="w-12 h-12 rounded-xl bg-primary/8 flex items-center justify-center mb-4 group-hover:bg-primary/15 transition-colors">
+                  <Icon className="w-6 h-6 text-primary" />
+                </div>
+                <h3 className="text-base font-bold text-foreground mb-2">{f.title}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">{f.desc}</p>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* AI Callout */}
+      <div className="bg-gradient-to-r from-primary/5 to-accent/5 border-y border-border">
+        <div className="max-w-7xl mx-auto px-6 py-16 flex flex-col md:flex-row items-center gap-8">
+          <div className="w-20 h-20 rounded-2xl bg-primary flex items-center justify-center flex-shrink-0">
+            <Bot className="w-10 h-10 text-primary-foreground" />
+          </div>
+          <div className="flex-1">
+            <h2 className="text-2xl font-bold text-foreground">Meet ARIA — Your AI Travel Assistant</h2>
+            <p className="text-muted-foreground mt-2 leading-relaxed max-w-2xl">
+              ARIA (Automated Reimbursement & Itinerary Assistant) answers JTR policy questions, auto-fills travel forms from natural language, analyzes vouchers for compliance, detects anomalies, and provides real-time per diem lookups for any DoD location worldwide.
+            </p>
+          </div>
+          <div className="flex items-center gap-2 flex-shrink-0">
+            <Zap className="w-4 h-4 text-accent" />
+            <span className="text-sm font-semibold text-accent">AI-Powered</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Footer */}
+      <footer className="border-t border-border bg-card mt-auto">
+        <div className="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <Shield className="w-5 h-5 text-primary" />
+            <span className="text-sm text-muted-foreground">Defense Travel System · U.S. Department of Defense</span>
+          </div>
+          <div className="flex items-center gap-6 text-xs text-muted-foreground">
+            <a href="https://travel.dod.mil" className="hover:text-foreground transition-colors">DoD Travel Policy</a>
+            <a href="https://travel.dod.mil/Support/" className="hover:text-foreground transition-colors">Support</a>
+            <a href="https://travel.dod.mil/Training/" className="hover:text-foreground transition-colors">Training (TraX)</a>
+            <span>CUI // PRVCY</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}

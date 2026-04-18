@@ -5,43 +5,75 @@ import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
-// Add page imports here
+
+// Layout
+import AppLayout from '@/components/layout/AppLayout';
+
+// Pages
+import Landing from '@/pages/Landing';
+import Dashboard from '@/pages/Dashboard';
+import Authorizations from '@/pages/Authorizations';
+import AuthorizationNew from '@/pages/AuthorizationNew';
+import AuthorizationDetail from '@/pages/AuthorizationDetail';
+import Vouchers from '@/pages/Vouchers';
+import Approvals from '@/pages/Approvals';
+import AIAssistant from '@/pages/AIAssistant';
+import PerDiem from '@/pages/PerDiem';
+import Profile from '@/pages/Profile';
+import Reports from '@/pages/Reports';
+import Admin from '@/pages/Admin';
+import Notifications from '@/pages/Notifications';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
 
-  // Show loading spinner while checking app public settings or auth
   if (isLoadingPublicSettings || isLoadingAuth) {
     return (
-      <div className="fixed inset-0 flex items-center justify-center">
-        <div className="w-8 h-8 border-4 border-slate-200 border-t-slate-800 rounded-full animate-spin"></div>
+      <div className="fixed inset-0 flex items-center justify-center bg-background">
+        <div className="text-center">
+          <div className="w-10 h-10 border-4 border-primary/20 border-t-primary rounded-full animate-spin mx-auto" />
+          <p className="text-sm text-muted-foreground mt-4 font-medium">Loading Defense Travel System...</p>
+        </div>
       </div>
     );
   }
 
-  // Handle authentication errors
   if (authError) {
     if (authError.type === 'user_not_registered') {
       return <UserNotRegisteredError />;
     } else if (authError.type === 'auth_required') {
-      // Redirect to login automatically
       navigateToLogin();
       return null;
     }
   }
 
-  // Render the main app
   return (
     <Routes>
-      {/* Add your page Route elements here */}
+      {/* Public landing */}
+      <Route path="/" element={<Landing />} />
+
+      {/* Authenticated app with sidebar layout */}
+      <Route element={<AppLayout />}>
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/authorizations" element={<Authorizations />} />
+        <Route path="/authorizations/new" element={<AuthorizationNew />} />
+        <Route path="/authorizations/:id" element={<AuthorizationDetail />} />
+        <Route path="/vouchers" element={<Vouchers />} />
+        <Route path="/approvals" element={<Approvals />} />
+        <Route path="/ai-assistant" element={<AIAssistant />} />
+        <Route path="/per-diem" element={<PerDiem />} />
+        <Route path="/profile" element={<Profile />} />
+        <Route path="/reports" element={<Reports />} />
+        <Route path="/admin" element={<Admin />} />
+        <Route path="/notifications" element={<Notifications />} />
+      </Route>
+
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );
 };
 
-
 function App() {
-
   return (
     <AuthProvider>
       <QueryClientProvider client={queryClientInstance}>

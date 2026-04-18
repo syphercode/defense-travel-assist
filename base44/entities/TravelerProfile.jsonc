@@ -1,0 +1,155 @@
+{
+  "name": "TravelerProfile",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string"
+    },
+    "dod_id": {
+      "type": "string"
+    },
+    "rank": {
+      "type": "string",
+      "enum": [
+        "E-1",
+        "E-2",
+        "E-3",
+        "E-4",
+        "E-5",
+        "E-6",
+        "E-7",
+        "E-8",
+        "E-9",
+        "W-1",
+        "W-2",
+        "W-3",
+        "W-4",
+        "W-5",
+        "O-1",
+        "O-2",
+        "O-3",
+        "O-4",
+        "O-5",
+        "O-6",
+        "O-7",
+        "O-8",
+        "O-9",
+        "O-10",
+        "GS-1",
+        "GS-5",
+        "GS-7",
+        "GS-9",
+        "GS-11",
+        "GS-12",
+        "GS-13",
+        "GS-14",
+        "GS-15",
+        "SES",
+        "Contractor"
+      ]
+    },
+    "branch": {
+      "type": "string",
+      "enum": [
+        "Army",
+        "Navy",
+        "Air Force",
+        "Marine Corps",
+        "Coast Guard",
+        "Space Force",
+        "DoD Civilian",
+        "Contractor"
+      ]
+    },
+    "unit_name": {
+      "type": "string"
+    },
+    "uic": {
+      "type": "string",
+      "description": "Unit Identification Code"
+    },
+    "duty_station": {
+      "type": "string"
+    },
+    "duty_station_city": {
+      "type": "string"
+    },
+    "duty_station_state": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "supervisor_name": {
+      "type": "string"
+    },
+    "supervisor_email": {
+      "type": "string"
+    },
+    "approving_official_name": {
+      "type": "string"
+    },
+    "approving_official_email": {
+      "type": "string"
+    },
+    "dta_name": {
+      "type": "string"
+    },
+    "dta_email": {
+      "type": "string"
+    },
+    "eft_account_last4": {
+      "type": "string"
+    },
+    "eft_routing": {
+      "type": "string"
+    },
+    "eft_bank_name": {
+      "type": "string"
+    },
+    "gtcc_last4": {
+      "type": "string"
+    },
+    "gtcc_expiry": {
+      "type": "string"
+    },
+    "tsa_precheck": {
+      "type": "boolean",
+      "default": false
+    },
+    "known_traveler_number": {
+      "type": "string"
+    },
+    "passport_number": {
+      "type": "string"
+    },
+    "passport_expiry": {
+      "type": "string"
+    },
+    "emergency_contact_name": {
+      "type": "string"
+    },
+    "emergency_contact_phone": {
+      "type": "string"
+    },
+    "dietary_restrictions": {
+      "type": "string"
+    },
+    "special_needs": {
+      "type": "string"
+    },
+    "total_trips": {
+      "type": "number",
+      "default": 0
+    },
+    "total_reimbursed": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "user_email",
+    "branch",
+    "unit_name"
+  ]
+}

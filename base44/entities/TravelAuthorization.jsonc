@@ -1,0 +1,155 @@
+{
+  "name": "TravelAuthorization",
+  "type": "object",
+  "properties": {
+    "document_number": {
+      "type": "string",
+      "description": "Auto-generated DTS document number"
+    },
+    "traveler_name": {
+      "type": "string"
+    },
+    "traveler_email": {
+      "type": "string"
+    },
+    "traveler_rank": {
+      "type": "string"
+    },
+    "traveler_unit": {
+      "type": "string"
+    },
+    "trip_type": {
+      "type": "string",
+      "enum": [
+        "TDY",
+        "PCS",
+        "Local",
+        "Training",
+        "Conference",
+        "Medical"
+      ],
+      "default": "TDY"
+    },
+    "purpose": {
+      "type": "string",
+      "description": "Official purpose of travel"
+    },
+    "destination_city": {
+      "type": "string"
+    },
+    "destination_state": {
+      "type": "string"
+    },
+    "destination_country": {
+      "type": "string",
+      "default": "USA"
+    },
+    "departure_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "return_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "departure_location": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Draft",
+        "Submitted",
+        "Pending AO",
+        "Approved",
+        "Rejected",
+        "Cancelled",
+        "Completed"
+      ],
+      "default": "Draft"
+    },
+    "estimated_cost": {
+      "type": "number"
+    },
+    "per_diem_rate": {
+      "type": "number"
+    },
+    "lodging_rate": {
+      "type": "number"
+    },
+    "transportation_cost": {
+      "type": "number"
+    },
+    "mie_rate": {
+      "type": "number"
+    },
+    "advance_pay": {
+      "type": "number"
+    },
+    "gtcc_used": {
+      "type": "boolean",
+      "default": true
+    },
+    "transportation_mode": {
+      "type": "string",
+      "enum": [
+        "Commercial Air",
+        "POV",
+        "Rental Car",
+        "Government Vehicle",
+        "Rail",
+        "Bus"
+      ],
+      "default": "Commercial Air"
+    },
+    "flight_info": {
+      "type": "string"
+    },
+    "lodging_info": {
+      "type": "string"
+    },
+    "approving_official": {
+      "type": "string"
+    },
+    "ao_email": {
+      "type": "string"
+    },
+    "finance_officer": {
+      "type": "string"
+    },
+    "comments": {
+      "type": "string"
+    },
+    "rejection_reason": {
+      "type": "string"
+    },
+    "approval_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "ai_notes": {
+      "type": "string",
+      "description": "AI-generated analysis notes"
+    },
+    "risk_score": {
+      "type": "number",
+      "description": "AI risk assessment 0-100"
+    },
+    "orders_number": {
+      "type": "string"
+    },
+    "fund_cite": {
+      "type": "string"
+    },
+    "conference_name": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "traveler_name",
+    "trip_type",
+    "destination_city",
+    "departure_date",
+    "return_date"
+  ]
+}

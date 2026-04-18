@@ -1,0 +1,172 @@
+{
+  "name": "Voucher",
+  "type": "object",
+  "properties": {
+    "document_number": {
+      "type": "string"
+    },
+    "authorization_id": {
+      "type": "string",
+      "description": "Linked travel authorization ID"
+    },
+    "traveler_name": {
+      "type": "string"
+    },
+    "traveler_email": {
+      "type": "string"
+    },
+    "traveler_unit": {
+      "type": "string"
+    },
+    "trip_type": {
+      "type": "string"
+    },
+    "destination_city": {
+      "type": "string"
+    },
+    "departure_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "return_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "actual_departure_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "actual_return_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Draft",
+        "Submitted",
+        "Under Review",
+        "Approved",
+        "Paid",
+        "Rejected"
+      ],
+      "default": "Draft"
+    },
+    "lodging_claimed": {
+      "type": "number"
+    },
+    "mie_claimed": {
+      "type": "number"
+    },
+    "transportation_claimed": {
+      "type": "number"
+    },
+    "other_expenses": {
+      "type": "number"
+    },
+    "total_claimed": {
+      "type": "number"
+    },
+    "total_advance": {
+      "type": "number"
+    },
+    "amount_due_traveler": {
+      "type": "number"
+    },
+    "amount_due_government": {
+      "type": "number"
+    },
+    "gtcc_charges": {
+      "type": "number"
+    },
+    "reimbursement_method": {
+      "type": "string",
+      "enum": [
+        "EFT - Personal Account",
+        "GTCC",
+        "Check",
+        "Split"
+      ],
+      "default": "EFT - Personal Account"
+    },
+    "receipts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number"
+          },
+          "date": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "receipt_url": {
+            "type": "string"
+          },
+          "ai_verified": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "expense_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number"
+          },
+          "category": {
+            "type": "string"
+          },
+          "receipt_attached": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "comments": {
+      "type": "string"
+    },
+    "reviewer_comments": {
+      "type": "string"
+    },
+    "approving_official": {
+      "type": "string"
+    },
+    "payment_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "ai_analysis": {
+      "type": "string"
+    },
+    "anomaly_flags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "compliance_score": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "traveler_name",
+    "departure_date",
+    "return_date"
+  ]
+}
