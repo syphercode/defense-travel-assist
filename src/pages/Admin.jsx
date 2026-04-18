@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { base44 } from "@/api/base44Client";
-import { Users, Shield, FileText, Receipt, Settings, AlertTriangle, CheckCircle, UserCheck } from "lucide-react";
+import { Users, Shield, FileText, Receipt, Settings, AlertTriangle, CheckCircle, UserCheck, Zap } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import StatusBadge from "@/components/shared/StatusBadge";
 import StatsCard from "@/components/shared/StatsCard";
+import ApprovalRulesConfig from "@/components/admin/ApprovalRulesConfig";
 import { useToast } from "@/components/ui/use-toast";
 
 export default function Admin() {
@@ -14,6 +15,7 @@ export default function Admin() {
   const [vouchers, setVouchers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [currentUser, setCurrentUser] = useState(null);
+  const [activeTab, setActiveTab] = useState("overview");
   const { toast } = useToast();
 
   useEffect(() => {
@@ -56,15 +58,43 @@ export default function Admin() {
 
   return (
     <div className="space-y-6 max-w-6xl">
-      <div className="flex items-center gap-3">
-        <div className="w-9 h-9 rounded-lg bg-destructive/10 flex items-center justify-center">
-          <Shield className="w-5 h-5 text-destructive" />
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <div className="w-9 h-9 rounded-lg bg-destructive/10 flex items-center justify-center">
+            <Shield className="w-5 h-5 text-destructive" />
+          </div>
+          <div>
+            <h2 className="text-xl font-bold">DTA Admin Panel</h2>
+            <p className="text-sm text-muted-foreground">Defense Travel Administrator — System Management</p>
+          </div>
         </div>
-        <div>
-          <h2 className="text-xl font-bold">DTA Admin Panel</h2>
-          <p className="text-sm text-muted-foreground">Defense Travel Administrator — System Management</p>
+        <div className="flex gap-1 bg-muted rounded-lg p-1">
+          {[{ id: "overview", label: "Overview", icon: Shield }, { id: "workflow", label: "Workflow Rules", icon: Zap }].map(tab => (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id)}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${activeTab === tab.id ? "bg-card shadow text-foreground" : "text-muted-foreground hover:text-foreground"}`}
+            >
+              <tab.icon className="w-3.5 h-3.5" />{tab.label}
+            </button>
+          ))}
         </div>
       </div>
+
+      {activeTab === "workflow" && (
+        <Card>
+          <CardHeader className="pb-3">
+            <CardTitle className="text-sm font-semibold flex items-center gap-2">
+              <Zap className="w-4 h-4 text-primary" /> Automated Approval Workflow Engine
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ApprovalRulesConfig />
+          </CardContent>
+        </Card>
+      )}
+
+      {activeTab === "overview" && <>
 
       {/* System Stats */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -198,6 +228,7 @@ export default function Admin() {
           </div>
         </CardContent>
       </Card>
+      </>}
     </div>
   );
 }

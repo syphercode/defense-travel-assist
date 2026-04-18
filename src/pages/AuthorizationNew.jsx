@@ -170,9 +170,20 @@ export default function AuthorizationNew() {
     };
 
     const created = await base44.entities.TravelAuthorization.create(data);
+
+    // If submitting, trigger the approval workflow engine
+    if (submit) {
+      try {
+        await base44.functions.invoke("approvalWorkflowEngine", { authorization_id: created.id });
+      } catch (e) {
+        // Non-fatal — routing fails gracefully, status already set to Submitted
+        console.warn("Workflow engine error:", e.message);
+      }
+    }
+
     toast({
       title: submit ? "Authorization Submitted" : "Draft Saved",
-      description: `Document ${docNum} has been ${submit ? "submitted for approval" : "saved as draft"}.`,
+      description: `Document ${docNum} has been ${submit ? "submitted and routed for approval" : "saved as draft"}.`,
     });
     navigate(`/authorizations/${created.id}`);
     setSaving(false);

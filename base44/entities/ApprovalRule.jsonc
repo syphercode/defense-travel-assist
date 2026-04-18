@@ -1,0 +1,90 @@
+{
+  "name": "ApprovalRule",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Human-readable rule name"
+    },
+    "description": {
+      "type": "string"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    },
+    "priority": {
+      "type": "number",
+      "description": "Lower number = evaluated first",
+      "default": 100
+    },
+    "conditions": {
+      "type": "array",
+      "description": "All conditions must match (AND logic)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "field": {
+            "type": "string",
+            "enum": [
+              "estimated_cost",
+              "trip_type",
+              "destination_country",
+              "traveler_rank",
+              "trip_duration_days",
+              "jtr_tag",
+              "transportation_mode"
+            ]
+          },
+          "operator": {
+            "type": "string",
+            "enum": [
+              "gt",
+              "gte",
+              "lt",
+              "lte",
+              "eq",
+              "neq",
+              "contains"
+            ]
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "route_to_ao",
+        "auto_approve",
+        "escalate",
+        "require_finance"
+      ],
+      "default": "route_to_ao"
+    },
+    "ao_name": {
+      "type": "string",
+      "description": "Name of the Approving Official to route to"
+    },
+    "ao_email": {
+      "type": "string",
+      "description": "Email of the Approving Official to route to"
+    },
+    "notify_emails": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Additional emails to CC on notifications"
+    },
+    "created_by_email": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "action"
+  ]
+}
