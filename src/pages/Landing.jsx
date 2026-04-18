@@ -26,15 +26,12 @@ function PublicLanding({ onLoginClick }) {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       {/* CUI Banner */}
-      <div className="cui-banner">
+      <div className="cui-banner fixed top-0 left-0 right-0 z-50">
         ⚠ &nbsp; CONTROLLED UNCLASSIFIED INFORMATION (CUI) // PRIVACY &nbsp; ⚠ &nbsp; This system contains U.S. Government information — Unauthorized use is prohibited
       </div>
 
-      {/* Nav with padding for fixed header */}
-      <div className="pt-16"></div>
-
       {/* Nav */}
-      <nav className="border-b border-border bg-card fixed top-0 left-0 right-0 z-50">
+      <nav className="border-b border-border bg-card fixed top-6 left-0 right-0 z-40">
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center">
@@ -56,6 +53,9 @@ function PublicLanding({ onLoginClick }) {
           </div>
         </div>
       </nav>
+
+      {/* Padding for fixed header */}
+      <div className="h-24"></div>
 
       {/* Hero */}
       <div className="relative overflow-hidden">
