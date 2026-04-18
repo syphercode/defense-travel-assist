@@ -15,8 +15,40 @@ export const AuthProvider = ({ children }) => {
   const [appPublicSettings, setAppPublicSettings] = useState(null); // Contains only { id, public_settings }
 
   useEffect(() => {
-    checkAppState();
+    checkDemoAuth();
   }, []);
+
+  const checkDemoAuth = async () => {
+    // Check if user has demo code authentication
+    const demoAuth = localStorage.getItem('dts_demo_auth');
+    if (demoAuth) {
+      try {
+        const auth = JSON.parse(demoAuth);
+        if (auth.authenticated) {
+          setUser({ 
+            email: 'demo@dts.mil', 
+            full_name: 'Demo User', 
+            role: 'admin',
+            isDemoUser: true 
+          });
+          setIsAuthenticated(true);
+          setIsLoadingAuth(false);
+          setIsLoadingPublicSettings(false);
+          setAuthChecked(true);
+          return;
+        }
+      } catch (e) {
+        // Invalid demo auth, continue to login
+        localStorage.removeItem('dts_demo_auth');
+      }
+    }
+    
+    // Not authenticated, show login
+    setIsLoadingAuth(false);
+    setIsLoadingPublicSettings(false);
+    setAuthChecked(true);
+    setIsAuthenticated(false);
+  };
 
   const checkAppState = async () => {
     try {
@@ -114,22 +146,17 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  const logout = (shouldRedirect = true) => {
+  const logout = () => {
+    localStorage.removeItem('dts_demo_auth');
     setUser(null);
     setIsAuthenticated(false);
-    
-    if (shouldRedirect) {
-      // Use the SDK's logout method which handles token cleanup and redirect
-      base44.auth.logout(window.location.href);
-    } else {
-      // Just remove the token without redirect
-      base44.auth.logout();
-    }
+    setAuthError(null);
+    window.location.href = '/';
   };
 
   const navigateToLogin = () => {
-    // Use the SDK's redirectToLogin method
-    base44.auth.redirectToLogin(window.location.href);
+    // Demo auth - just reload to show login page
+    window.location.href = '/';
   };
 
   return (

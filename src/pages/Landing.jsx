@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Shield, Plane, CheckSquare, Receipt, Bot, ArrowRight, Lock, Zap, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import TravelerDashboard from "@/components/landing/TravelerDashboard";
 import AODashboard from "@/components/landing/AODashboard";
+import CodeLogin from "@/components/CodeLogin";
 
 const FEATURES = [
   { icon: Plane, title: "Book Your Travel", desc: "Create authorizations for TDY, PCS, conferences, and all official travel types with full itinerary management." },
@@ -21,7 +22,7 @@ const STATS = [
   { value: "DoD", label: "Approved Platform" },
 ];
 
-function PublicLanding() {
+function PublicLanding({ onLoginClick }) {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       {/* CUI Banner */}
@@ -46,7 +47,7 @@ function PublicLanding() {
               <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
               <span className="text-[11px] font-medium text-green-700">System Status: Operational</span>
             </div>
-            <Button onClick={() => base44.auth.redirectToLogin("/dashboard")} className="gap-2">
+            <Button onClick={onLoginClick} className="gap-2">
               Log In <ArrowRight className="w-4 h-4" />
             </Button>
           </div>
@@ -70,7 +71,7 @@ function PublicLanding() {
               Your all-in-one travel management hub for DoD official travel. Book, approve, voucher, and get reimbursed — faster and smarter with AI.
             </p>
             <div className="flex items-center gap-3 mt-8">
-              <Button size="lg" onClick={() => base44.auth.redirectToLogin("/dashboard")} className="gap-2 h-12 px-8 text-base">
+              <Button size="lg" onClick={onLoginClick} className="gap-2 h-12 px-8 text-base">
                 <Lock className="w-4 h-4" /> Secure Log In
               </Button>
               <Button size="lg" variant="outline" asChild className="h-12 px-6">
@@ -253,7 +254,10 @@ function AuthenticatedLanding({ user }) {
             <Button asChild size="sm" variant="outline" className="gap-1.5">
               <Link to="/dashboard">Full Dashboard <ArrowRight className="w-3.5 h-3.5" /></Link>
             </Button>
-            <Button size="sm" variant="ghost" onClick={() => base44.auth.logout("/")}>Log Out</Button>
+            <Button size="sm" variant="ghost" onClick={() => {
+              localStorage.removeItem('dts_demo_auth');
+              window.location.href = '/';
+            }}>Log Out</Button>
           </div>
         </div>
       </nav>
@@ -274,7 +278,9 @@ function AuthenticatedLanding({ user }) {
 }
 
 export default function Landing() {
+  const navigate = useNavigate();
   const { user, isAuthenticated, isLoadingAuth, isLoadingPublicSettings } = useAuth();
+  const [showCodeLogin, setShowCodeLogin] = useState(false);
 
   if (isLoadingAuth || isLoadingPublicSettings) {
     return (
@@ -287,9 +293,16 @@ export default function Landing() {
     );
   }
 
+  if (showCodeLogin) {
+    return <CodeLogin onLoginSuccess={() => {
+      setShowCodeLogin(false);
+      navigate('/dashboard');
+    }} />;
+  }
+
   if (isAuthenticated && user) {
     return <AuthenticatedLanding user={user} />;
   }
 
-  return <PublicLanding />;
+  return <PublicLanding onLoginClick={() => setShowCodeLogin(true)} />;
 }
