@@ -3,7 +3,7 @@ import { useState } from "react";
 import {
   LayoutDashboard, FileText, Receipt, UserCircle, CheckSquare,
   Bell, ChevronLeft, ChevronRight, Shield,
-  Plane, BarChart3, Bot, Users, LogOut, Car, CalendarDays
+  Plane, BarChart3, Bot, Users, LogOut, Car, CalendarDays, Briefcase
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { base44 } from "@/api/base44Client";
@@ -24,6 +24,7 @@ const navItems = [
     { path: "/per-diem", icon: Plane, label: "Per Diem Lookup" },
     { path: "/mileage", icon: Car, label: "Mileage Calculator" },
     { path: "/calendar", icon: CalendarDays, label: "Travel Calendar" },
+    { path: "/missions", icon: Briefcase, label: "Mission Profiles" },
   ]},
   { group: "ACCOUNT", items: [
     { path: "/profile", icon: UserCircle, label: "My Profile" },

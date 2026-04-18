@@ -25,6 +25,7 @@ import Admin from '@/pages/Admin';
 import Notifications from '@/pages/Notifications';
 import MileageCalculator from '@/pages/MileageCalculator';
 import TravelCalendar from '@/pages/TravelCalendar';
+import MissionProfiles from '@/pages/MissionProfiles';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -66,6 +67,7 @@ const AuthenticatedApp = () => {
         <Route path="/per-diem" element={<PerDiem />} />
         <Route path="/mileage" element={<MileageCalculator />} />
         <Route path="/calendar" element={<TravelCalendar />} />
+        <Route path="/missions" element={<MissionProfiles />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/reports" element={<Reports />} />
         <Route path="/admin" element={<Admin />} />

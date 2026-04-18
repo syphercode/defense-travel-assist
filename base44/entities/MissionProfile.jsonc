@@ -1,0 +1,86 @@
+{
+  "name": "MissionProfile",
+  "type": "object",
+  "properties": {
+    "profile_number": {
+      "type": "string",
+      "description": "Auto-generated mission profile number e.g. MP-2026-001234"
+    },
+    "name": {
+      "type": "string",
+      "description": "Mission or deployment name"
+    },
+    "description": {
+      "type": "string",
+      "description": "Brief description of the mission/deployment"
+    },
+    "mission_type": {
+      "type": "string",
+      "enum": [
+        "Exercise",
+        "Deployment",
+        "Conference",
+        "Training Package",
+        "Contingency",
+        "Other"
+      ],
+      "default": "Exercise"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Planning",
+        "Active",
+        "Completed",
+        "Cancelled"
+      ],
+      "default": "Planning"
+    },
+    "authorization_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of linked TravelAuthorization IDs"
+    },
+    "owner_email": {
+      "type": "string"
+    },
+    "owner_name": {
+      "type": "string"
+    },
+    "unit": {
+      "type": "string"
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "end_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "primary_destination": {
+      "type": "string"
+    },
+    "total_estimated_cost": {
+      "type": "number"
+    },
+    "total_actual_cost": {
+      "type": "number"
+    },
+    "fund_cite": {
+      "type": "string"
+    },
+    "orders_number": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "mission_type"
+  ]
+}
