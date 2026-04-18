@@ -34,8 +34,11 @@ export default function PerDiemLookup({ city = "", state = "", date = "", nights
       State/Country: ${localState || "USA"}
       Travel Date: ${localDate}
       
-      Provide accurate GSA rates based on your training data. For CONUS, use current GSA per diem rates.
-      Include the standard rate if the specific city is not listed.`,
+      Return the OFFICIAL GSA/DoD rates for this location. For CONUS (Continental US), use the current FY GSA per diem rates.
+      For OCONUS, use DoD rates if available, otherwise GSA international rates.
+      Always include the specific city rate if available; if not, use the state/country standard rate.
+      For military installations, use the official DoD per diem rate for that location.
+      Be precise with amounts — do not round or estimate.`,
       response_json_schema: {
         type: "object",
         properties: {
