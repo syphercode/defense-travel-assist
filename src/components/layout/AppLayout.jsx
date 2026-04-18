@@ -35,15 +35,17 @@ export default function AppLayout({ pageTitle }) {
         />
       )}
       
-      {/* Header scrolls with content */}
-      <CUIBanner />
-      <TopBar 
-        user={user} 
-        title={pageTitle} 
-        notifCount={3} 
-        onMobileMenuClick={() => setSidebarOpen(!sidebarOpen)}
-        isMobile={isMobile}
-      />
+      {/* Sticky header */}
+      <div className="sticky top-0 z-50">
+        <CUIBanner />
+        <TopBar 
+          user={user} 
+          title={pageTitle} 
+          notifCount={3} 
+          onMobileMenuClick={() => setSidebarOpen(!sidebarOpen)}
+          isMobile={isMobile}
+        />
+      </div>
 
       {/* Scrollable content area */}
       <div className="flex flex-1 overflow-hidden">
