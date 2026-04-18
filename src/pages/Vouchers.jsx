@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { Link, useNavigate } from "react-router-dom";
-import { Plus, Search, Receipt, Bot, Loader2, Sparkles, ArrowLeft, Save, Send, AlertTriangle } from "lucide-react";
+import { Plus, Search, Receipt, Bot, Loader2, Sparkles, ArrowLeft, Save, Send, AlertTriangle, Trash2 } from "lucide-react";
+import ReceiptScanner from "@/components/vouchers/ReceiptScanner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -195,6 +196,85 @@ export default function Vouchers() {
               </SelectContent>
             </Select>
           </div>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader className="pb-3">
+          <CardTitle className="text-sm font-semibold flex items-center gap-2">
+            <Receipt className="w-4 h-4 text-accent" /> Receipt Scanner
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <ReceiptScanner onReceiptParsed={(parsed) => {
+            const newItem = {
+              date: parsed.date || "",
+              description: parsed.description || parsed.vendor || "",
+              amount: parsed.amount || 0,
+              category: parsed.category || "Other",
+              receipt_attached: true,
+              receipt_url: parsed.receipt_url || "",
+              vendor: parsed.vendor || "",
+            };
+            // Auto-update the other_expenses total from scanned items
+            const scannedTotal = [...(form.expense_items || []), newItem]
+              .filter(i => !["Lodging","Meals","Transportation"].includes(i.category))
+              .reduce((s, i) => s + (i.amount || 0), 0);
+            const lodgingTotal = [...(form.expense_items || []), newItem]
+              .filter(i => i.category === "Lodging")
+              .reduce((s, i) => s + (i.amount || 0), 0);
+            const mealsTotal = [...(form.expense_items || []), newItem]
+              .filter(i => i.category === "Meals")
+              .reduce((s, i) => s + (i.amount || 0), 0);
+            const transTotal = [...(form.expense_items || []), newItem]
+              .filter(i => i.category === "Transportation")
+              .reduce((s, i) => s + (i.amount || 0), 0);
+            setForm(f => ({
+              ...f,
+              expense_items: [...(f.expense_items || []), newItem],
+              lodging_claimed: lodgingTotal || f.lodging_claimed,
+              mie_claimed: mealsTotal || f.mie_claimed,
+              transportation_claimed: transTotal || f.transportation_claimed,
+              other_expenses: scannedTotal || f.other_expenses,
+            }));
+          }} />
+
+          {form.expense_items?.length > 0 && (
+            <div className="space-y-2">
+              <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Scanned Items ({form.expense_items.length})</p>
+              <div className="rounded-lg border overflow-hidden">
+                <table className="w-full text-xs">
+                  <thead>
+                    <tr className="bg-muted/40 border-b">
+                      <th className="text-left px-3 py-2 font-semibold text-muted-foreground">Vendor / Description</th>
+                      <th className="text-left px-3 py-2 font-semibold text-muted-foreground">Date</th>
+                      <th className="text-left px-3 py-2 font-semibold text-muted-foreground">Category</th>
+                      <th className="text-right px-3 py-2 font-semibold text-muted-foreground">Amount</th>
+                      <th className="px-2 py-2"></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {form.expense_items.map((item, idx) => (
+                      <tr key={idx} className="border-b last:border-0 hover:bg-muted/20">
+                        <td className="px-3 py-2 font-medium">{item.vendor ? <><span className="font-semibold">{item.vendor}</span> – {item.description}</> : item.description}</td>
+                        <td className="px-3 py-2 text-muted-foreground">{item.date}</td>
+                        <td className="px-3 py-2">
+                          <span className="inline-flex items-center rounded-full bg-accent/10 text-accent-foreground px-2 py-0.5 text-[10px] font-medium">{item.category}</span>
+                        </td>
+                        <td className="px-3 py-2 text-right font-semibold">${(item.amount || 0).toFixed(2)}</td>
+                        <td className="px-2 py-2">
+                          <button onClick={() => setField("expense_items", form.expense_items.filter((_, i) => i !== idx))}
+                            className="text-muted-foreground hover:text-destructive transition-colors">
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
         </CardContent>
       </Card>
 
