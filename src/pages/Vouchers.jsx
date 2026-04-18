@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { Link, useNavigate } from "react-router-dom";
 import { Plus, Search, Receipt, Bot, Loader2, Sparkles, ArrowLeft, Save, Send, AlertTriangle, Trash2 } from "lucide-react";
+import PerDiemLookup from "@/components/shared/PerDiemLookup";
 import { ExportVoucherButton } from "@/components/shared/PDFExport";
 import ReceiptScanner from "@/components/vouchers/ReceiptScanner";
 import { Button } from "@/components/ui/button";
@@ -162,6 +163,31 @@ export default function Vouchers() {
       <Card>
         <CardHeader className="pb-3"><CardTitle className="text-sm font-semibold">Expense Claims</CardTitle></CardHeader>
         <CardContent className="space-y-4">
+          {/* Per Diem Lookup Widget */}
+          <PerDiemLookup
+            compact
+            city={form.destination_city}
+            date={form.departure_date}
+            nights={
+              form.departure_date && form.return_date
+                ? Math.max(1, Math.ceil((new Date(form.return_date) - new Date(form.departure_date)) / 86400000))
+                : 1
+            }
+            onApply={(rates) => {
+              const nights = form.departure_date && form.return_date
+                ? Math.max(1, Math.ceil((new Date(form.return_date) - new Date(form.departure_date)) / 86400000))
+                : 1;
+              const totalLodging = rates.lodging_rate * nights;
+              const totalMIE = (rates.mie_rate * 0.75 * 2) + (rates.mie_rate * Math.max(0, nights - 1));
+              setForm(f => ({
+                ...f,
+                lodging_claimed: f.lodging_claimed || String(totalLodging.toFixed(2)),
+                mie_claimed: f.mie_claimed || String(totalMIE.toFixed(2)),
+              }));
+              toast({ title: "Per Diem Rates Applied", description: `Lodging $${rates.lodging_rate}/night · M&IE $${rates.mie_rate}/day` });
+            }}
+          />
+
           <div className="grid grid-cols-2 gap-4">
             {[
               { key: "lodging_claimed", label: "Lodging Total" },
@@ -179,6 +205,7 @@ export default function Vouchers() {
               </div>
             ))}
           </div>
+          </div>{/* end grid */}
           <div className="bg-muted/50 rounded-lg p-4 space-y-2 text-sm">
             <div className="flex justify-between"><span className="text-muted-foreground">Total Claimed</span><span className="font-semibold">${totalClaimed.toFixed(2)}</span></div>
             <div className="flex justify-between"><span className="text-muted-foreground">Less Advance</span><span className="font-semibold">-${parseFloat(form.total_advance || 0).toFixed(2)}</span></div>

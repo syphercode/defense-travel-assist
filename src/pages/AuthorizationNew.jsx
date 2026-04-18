@@ -11,6 +11,7 @@ import { Separator } from "@/components/ui/separator";
 import { Switch } from "@/components/ui/switch";
 import { Bot, Loader2, Sparkles, CheckCircle, AlertTriangle, ArrowLeft, Save, Send, RefreshCw } from "lucide-react";
 import JTRRulesPanel from "@/components/shared/JTRRulesPanel";
+import PerDiemLookup from "@/components/shared/PerDiemLookup";
 import { useToast } from "@/components/ui/use-toast";
 
 const TRIP_TYPES = ["TDY", "PCS", "Local", "Training", "Conference", "Medical"];
@@ -290,7 +291,31 @@ export default function AuthorizationNew() {
         <CardHeader className="pb-3">
           <CardTitle className="text-sm font-semibold">Cost Estimates</CardTitle>
         </CardHeader>
-        <CardContent className="grid grid-cols-2 md:grid-cols-3 gap-4">
+        <CardContent className="space-y-4">
+          {/* Per Diem Lookup Widget */}
+          <PerDiemLookup
+            compact
+            city={form.destination_city}
+            state={form.destination_state}
+            date={form.departure_date}
+            nights={
+              form.departure_date && form.return_date
+                ? Math.max(1, Math.ceil((new Date(form.return_date) - new Date(form.departure_date)) / 86400000))
+                : 1
+            }
+            onApply={(rates) => {
+              setForm(f => ({
+                ...f,
+                lodging_rate: String(rates.lodging_rate),
+                mie_rate: String(rates.mie_rate),
+                per_diem_rate: String(rates.per_diem_rate),
+                estimated_cost: f.estimated_cost || String(rates.estimated_per_diem_total),
+              }));
+              toast({ title: "Per Diem Rates Applied", description: `Lodging $${rates.lodging_rate}/night · M&IE $${rates.mie_rate}/day` });
+            }}
+          />
+
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
           {[
             { key: "estimated_cost", label: "Total Estimated Cost" },
             { key: "lodging_rate", label: "Lodging (per night)" },
@@ -320,6 +345,7 @@ export default function AuthorizationNew() {
             />
             <Label className="text-sm">Government Travel Charge Card (GTCC) will be used</Label>
           </div>
+          </div>{/* end grid */}
         </CardContent>
       </Card>
 
