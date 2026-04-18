@@ -26,11 +26,12 @@ export default function Approvals() {
       base44.entities.TravelAuthorization.filter({ status: "Submitted" }),
       base44.entities.TravelAuthorization.filter({ status: "Pending AO" }),
       base44.entities.Voucher.filter({ status: "Submitted" }),
-      base44.auth.me(),
-    ]).then(([a1, a2, v, u]) => {
+    ]).then(([a1, a2, v]) => {
       setAuths([...a1, ...a2]);
       setVouchers(v);
-      setUser(u);
+      setUser({ email: 'demo@dts.mil', full_name: 'Demo User', role: 'admin' });
+    }).catch(err => {
+      console.error('Error loading data:', err);
     }).finally(() => setLoading(false));
   }, []);
 
