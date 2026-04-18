@@ -26,7 +26,7 @@ export default function AppLayout({ pageTitle }) {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-background">
+    <div className="min-h-screen flex flex-col bg-background overflow-y-auto">
       <CUIBanner />
       <TopBar 
         user={user} 
@@ -35,7 +35,7 @@ export default function AppLayout({ pageTitle }) {
         onMobileMenuClick={() => setSidebarOpen(!sidebarOpen)}
         isMobile={isMobile}
       />
-      <div className="flex flex-1 overflow-hidden">
+      <div className="flex flex-1">
         {/* Mobile sidebar overlay */}
         {isMobile && sidebarOpen && (
           <div
@@ -56,7 +56,7 @@ export default function AppLayout({ pageTitle }) {
           />
         </div>
 
-        <main className="flex-1 flex flex-col overflow-auto w-full">
+        <main className="flex-1 flex flex-col w-full">
           <div className="flex-1 p-4 sm:p-6 animate-fade-in">
             <Outlet />
           </div>
