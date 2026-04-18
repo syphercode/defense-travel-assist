@@ -24,15 +24,16 @@ export default function Admin() {
 
   useEffect(() => {
     Promise.all([
-      base44.entities.User.list(),
       base44.entities.TravelAuthorization.list("-created_date", 20),
       base44.entities.Voucher.list("-created_date", 20),
-      base44.auth.me(),
-    ]).then(([u, a, v, me]) => {
-      setUsers(u);
+    ]).then(([a, v]) => {
+      setUsers([]); // Demo mode - no users list available
       setAuths(a);
       setVouchers(v);
-      setCurrentUser(me);
+      setCurrentUser({ email: 'demo@dts.mil', full_name: 'Demo User', role: 'admin' });
+    }).catch(err => {
+      console.error('Error loading data:', err);
+      setUsers([]);
     }).finally(() => setLoading(false));
   }, []);
 
