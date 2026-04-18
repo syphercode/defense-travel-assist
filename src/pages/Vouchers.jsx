@@ -205,7 +205,6 @@ export default function Vouchers() {
               </div>
             ))}
           </div>
-          </div>{/* end grid */}
           <div className="bg-muted/50 rounded-lg p-4 space-y-2 text-sm">
             <div className="flex justify-between"><span className="text-muted-foreground">Total Claimed</span><span className="font-semibold">${totalClaimed.toFixed(2)}</span></div>
             <div className="flex justify-between"><span className="text-muted-foreground">Less Advance</span><span className="font-semibold">-${parseFloat(form.total_advance || 0).toFixed(2)}</span></div>
