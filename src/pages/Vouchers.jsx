@@ -5,6 +5,7 @@ import { Plus, Search, Receipt, Bot, Loader2, Sparkles, ArrowLeft, Save, Send, A
 import PerDiemLookup from "@/components/shared/PerDiemLookup";
 import { ExportVoucherButton } from "@/components/shared/PDFExport";
 import ReceiptScanner from "@/components/vouchers/ReceiptScanner";
+import MobileFileUpload from "@/components/shared/MobileFileUpload";
 import VoucherModal from "@/components/shared/VoucherModal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -127,20 +128,20 @@ export default function Vouchers() {
   );
 
   if (showForm) return (
-    <div className="max-w-3xl space-y-5">
+    <div className="max-w-4xl space-y-4 sm:space-y-5">
       <div className="flex items-center gap-3">
-        <Button variant="ghost" size="icon" onClick={() => setShowForm(false)} className="h-8 w-8">
+        <Button variant="ghost" size="icon" onClick={() => setShowForm(false)} className="h-8 w-8 shrink-0">
           <ArrowLeft className="w-4 h-4" />
         </Button>
-        <div>
-          <h2 className="text-xl font-bold">New Travel Voucher</h2>
-          <p className="text-sm text-muted-foreground">Post-travel expense claim for reimbursement</p>
+        <div className="min-w-0">
+          <h2 className="text-lg sm:text-xl font-bold">New Travel Voucher</h2>
+          <p className="text-xs sm:text-sm text-muted-foreground">Post-travel expense claim for reimbursement</p>
         </div>
       </div>
 
       <Card>
         <CardHeader className="pb-3"><CardTitle className="text-sm font-semibold">Trip Information</CardTitle></CardHeader>
-        <CardContent className="grid grid-cols-2 gap-4">
+        <CardContent className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
           {[
             { key: "destination_city", label: "Destination", placeholder: "City, State" },
             { key: "trip_type", label: "Trip Type", type: "select", options: ["TDY","PCS","Local","Training","Conference","Medical"] },
@@ -190,14 +191,14 @@ export default function Vouchers() {
             }}
           />
 
-          <div className="grid grid-cols-2 gap-4">
-            {[
-              { key: "lodging_claimed", label: "Lodging Total" },
-              { key: "mie_claimed", label: "M&IE Total" },
-              { key: "transportation_claimed", label: "Transportation" },
-              { key: "other_expenses", label: "Other Expenses" },
-              { key: "total_advance", label: "Advance Received" },
-            ].map(({ key, label }) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+             {[
+               { key: "lodging_claimed", label: "Lodging Total" },
+               { key: "mie_claimed", label: "M&IE Total" },
+               { key: "transportation_claimed", label: "Transportation" },
+               { key: "other_expenses", label: "Other Expenses" },
+               { key: "total_advance", label: "Advance Received" },
+             ].map(({ key, label }) => (
               <div key={key} className="space-y-1.5">
                 <Label className="text-xs font-medium">{label}</Label>
                 <div className="relative">
@@ -231,11 +232,22 @@ export default function Vouchers() {
       <Card>
         <CardHeader className="pb-3">
           <CardTitle className="text-sm font-semibold flex items-center gap-2">
-            <Receipt className="w-4 h-4 text-accent" /> Receipt Scanner
+            <Receipt className="w-4 h-4 text-accent" /> Upload Receipts & Documents
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
-          <ReceiptScanner onReceiptParsed={(parsed) => {
+          <MobileFileUpload
+            label="Upload Receipt or Document"
+            onFileUploaded={(file) => {
+              toast({ title: "File Uploaded", description: `${file.file_name} uploaded successfully.` });
+            }}
+            acceptedTypes={["image/jpeg", "image/png", "image/webp", "application/pdf"]}
+            multiple={true}
+          />
+
+          <div className="border-t pt-4">
+            <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-3">AI Receipt Scanner</p>
+            <ReceiptScanner onReceiptParsed={(parsed) => {
             const newItem = {
               date: parsed.date || "",
               description: parsed.description || parsed.vendor || "",
@@ -270,30 +282,30 @@ export default function Vouchers() {
 
           {form.expense_items?.length > 0 && (
             <div className="space-y-2">
-              <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Scanned Items ({form.expense_items.length})</p>
-              <div className="rounded-lg border overflow-hidden">
+              <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Expense Items ({form.expense_items.length})</p>
+              <div className="rounded-lg border overflow-x-auto">
                 <table className="w-full text-xs">
                   <thead>
                     <tr className="bg-muted/40 border-b">
-                      <th className="text-left px-3 py-2 font-semibold text-muted-foreground">Vendor / Description</th>
-                      <th className="text-left px-3 py-2 font-semibold text-muted-foreground">Date</th>
-                      <th className="text-left px-3 py-2 font-semibold text-muted-foreground">Category</th>
-                      <th className="text-right px-3 py-2 font-semibold text-muted-foreground">Amount</th>
-                      <th className="px-2 py-2"></th>
+                      <th className="text-left px-2 sm:px-3 py-2 font-semibold text-muted-foreground">Vendor / Description</th>
+                      <th className="text-left px-2 sm:px-3 py-2 font-semibold text-muted-foreground hidden sm:table-cell">Date</th>
+                      <th className="text-left px-2 sm:px-3 py-2 font-semibold text-muted-foreground">Category</th>
+                      <th className="text-right px-2 sm:px-3 py-2 font-semibold text-muted-foreground">Amount</th>
+                      <th className="px-1 sm:px-2 py-2"></th>
                     </tr>
                   </thead>
                   <tbody>
                     {form.expense_items.map((item, idx) => (
                       <tr key={idx} className="border-b last:border-0 hover:bg-muted/20">
-                        <td className="px-3 py-2 font-medium">{item.vendor ? <><span className="font-semibold">{item.vendor}</span> – {item.description}</> : item.description}</td>
-                        <td className="px-3 py-2 text-muted-foreground">{item.date}</td>
-                        <td className="px-3 py-2">
-                          <span className="inline-flex items-center rounded-full bg-accent/10 text-accent-foreground px-2 py-0.5 text-[10px] font-medium">{item.category}</span>
+                        <td className="px-2 sm:px-3 py-2 font-medium text-xs truncate">{item.vendor ? <><span className="font-semibold">{item.vendor}</span></> : item.description}</td>
+                        <td className="px-2 sm:px-3 py-2 text-muted-foreground hidden sm:table-cell text-xs">{item.date}</td>
+                        <td className="px-2 sm:px-3 py-2">
+                          <span className="inline-flex items-center rounded-full bg-accent/10 text-accent-foreground px-1.5 py-0.5 text-[10px] font-medium whitespace-nowrap">{item.category}</span>
                         </td>
-                        <td className="px-3 py-2 text-right font-semibold">${(item.amount || 0).toFixed(2)}</td>
-                        <td className="px-2 py-2">
+                        <td className="px-2 sm:px-3 py-2 text-right font-semibold text-xs">${(item.amount || 0).toFixed(2)}</td>
+                        <td className="px-1 sm:px-2 py-2">
                           <button onClick={() => setField("expense_items", form.expense_items.filter((_, i) => i !== idx))}
-                            className="text-muted-foreground hover:text-destructive transition-colors">
+                            className="text-muted-foreground hover:text-destructive transition-colors flex-shrink-0">
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
                         </td>
@@ -303,9 +315,10 @@ export default function Vouchers() {
                 </table>
               </div>
             </div>
-          )}
-        </CardContent>
-      </Card>
+            )}
+            </div>
+            </CardContent>
+            </Card>
 
       <Card className="border-accent/20">
         <CardHeader className="pb-3">
@@ -333,40 +346,42 @@ export default function Vouchers() {
         )}
       </Card>
 
-      <div className="flex items-center justify-end gap-3 pb-8">
-        <Button variant="outline" onClick={() => setShowForm(false)}>Cancel</Button>
-        <Button variant="outline" onClick={() => handleSave(false)} disabled={creating} className="gap-2">
-          <Save className="w-4 h-4" /> Save Draft
-        </Button>
-        <Button onClick={() => handleSave(true)} disabled={creating} className="gap-2">
-          {creating ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
-          Submit Voucher
-        </Button>
+      <div className="flex items-center justify-between gap-2 pb-8 flex-col-reverse sm:flex-row">
+        <Button variant="outline" onClick={() => setShowForm(false)} className="w-full sm:w-auto">Cancel</Button>
+        <div className="flex gap-2 w-full sm:w-auto">
+          <Button variant="outline" onClick={() => handleSave(false)} disabled={creating} className="gap-2 flex-1 sm:flex-none">
+            <Save className="w-3.5 h-3.5" /> <span className="hidden sm:inline">Save Draft</span>
+          </Button>
+          <Button onClick={() => handleSave(true)} disabled={creating} className="gap-2 flex-1 sm:flex-none">
+            {creating ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Send className="w-3.5 h-3.5" />}
+            <span className="hidden sm:inline">Submit</span><span className="sm:hidden">Submit</span>
+          </Button>
+        </div>
       </div>
     </div>
   );
 
   return (
-    <div className="space-y-5 max-w-6xl">
-      <div className="flex items-center justify-between">
-        <div>
-          <h2 className="text-xl font-bold">Travel Vouchers</h2>
-          <p className="text-sm text-muted-foreground">{vouchers.length} total vouchers</p>
+    <div className="space-y-4 sm:space-y-5 max-w-6xl">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div className="min-w-0">
+          <h2 className="text-lg sm:text-xl font-bold">Travel Vouchers</h2>
+          <p className="text-xs sm:text-sm text-muted-foreground">{vouchers.length} total vouchers</p>
         </div>
-        <Button onClick={() => setShowForm(true)} className="gap-2">
-          <Plus className="w-4 h-4" /> New Voucher
+        <Button onClick={() => setShowForm(true)} className="gap-2 w-full sm:w-auto">
+          <Plus className="w-4 h-4" /> <span className="sm:inline">New Voucher</span>
         </Button>
       </div>
 
       <div className="relative">
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
-        <Input placeholder="Search vouchers..." value={search} onChange={e => setSearch(e.target.value)} className="pl-9 h-9 text-sm max-w-sm" />
+        <Input placeholder="Search vouchers..." value={search} onChange={e => setSearch(e.target.value)} className="pl-9 h-9 text-sm" />
       </div>
 
       <Card>
         <CardContent className="p-0">
           <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+            <table className="w-full text-xs sm:text-sm">
               <thead>
                 <tr className="border-b border-border bg-muted/30">
                   <th className="text-left px-4 py-3 text-xs font-semibold text-muted-foreground uppercase tracking-wide">Document #</th>

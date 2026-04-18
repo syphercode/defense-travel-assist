@@ -32,15 +32,15 @@ const navItems = [
   ]},
 ];
 
-export default function Sidebar({ user, pendingCount = 0, notifCount = 0, collapsed, setCollapsed }) {
+export default function Sidebar({ user, pendingCount = 0, notifCount = 0, collapsed, setCollapsed, onClose, isMobile }) {
   const location = useLocation();
 
   const isActive = (path) => location.pathname.startsWith(path);
 
   return (
     <aside
-      className={`h-screen sticky top-0 flex flex-col transition-all duration-300 z-40
-        ${collapsed ? "w-16" : "w-64"}`}
+      className={`h-screen sticky top-0 flex flex-col transition-all duration-300 z-40 border-r border-sidebar-border
+        ${collapsed ? "w-16" : "w-64"} ${isMobile ? "shadow-lg" : ""}`}
       style={{ background: "hsl(var(--sidebar-background))" }}
     >
       {/* Logo */}
@@ -81,6 +81,7 @@ export default function Sidebar({ user, pendingCount = 0, notifCount = 0, collap
                   <Link
                     key={item.path}
                     to={item.path}
+                    onClick={() => isMobile && onClose?.()}
                     className={`flex items-center gap-3 px-2.5 py-2 rounded-lg text-sm font-medium transition-all duration-150 group relative
                       ${active
                         ? "bg-sidebar-primary text-sidebar-primary-foreground"
