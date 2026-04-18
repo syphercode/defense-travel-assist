@@ -35,20 +35,18 @@ export default function AppLayout({ pageTitle }) {
         />
       )}
       
-      {/* Fixed header area */}
-      <div className="fixed top-0 left-0 right-0 z-50 w-full">
-        <CUIBanner />
-        <TopBar 
-          user={user} 
-          title={pageTitle} 
-          notifCount={3} 
-          onMobileMenuClick={() => setSidebarOpen(!sidebarOpen)}
-          isMobile={isMobile}
-        />
-      </div>
+      {/* Header scrolls with content */}
+      <CUIBanner />
+      <TopBar 
+        user={user} 
+        title={pageTitle} 
+        notifCount={3} 
+        onMobileMenuClick={() => setSidebarOpen(!sidebarOpen)}
+        isMobile={isMobile}
+      />
 
       {/* Scrollable content area */}
-      <div className="pt-28 flex flex-1 overflow-hidden">
+      <div className="flex flex-1 overflow-hidden">
         <div className={`${isMobile && !sidebarOpen ? "-translate-x-full" : "translate-x-0"} transition-transform duration-300 fixed md:static z-40 md:z-auto w-64 md:w-auto h-[calc(100vh-7rem)] md:h-auto md:overflow-auto`}>
           <Sidebar
             user={user}
